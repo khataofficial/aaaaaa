@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>My Khata — Shop Owner: Customer Portal</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+:root{--bg:#f4f4f5;--card:#fff;--ink:#111;--soft:#666;--line:#e4e4e7;--btn:#111;--btnink:#fff;--chip:#ececee}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0d0e;--card:#18181a;--ink:#f4f4f5;--soft:#a1a1aa;--line:#2b2b2f;--btn:#f4f4f5;--btnink:#111;--chip:#26262a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px;padding:14px}
+button,input,select,textarea{font:inherit;color:inherit}.wrap{max-width:760px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}.note{color:var(--soft);font-size:13px}
+label{display:block;font-size:12px;font-weight:700;color:var(--soft);margin:10px 0 4px}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);outline:none}
+input:focus,select:focus{border-color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{background:var(--btn);color:var(--btnink);border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.sm{padding:6px 10px;font-size:13px}.btn:disabled{opacity:.5}
+.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1}
+.logo{width:64px;height:64px;border-radius:14px;background:var(--chip);object-fit:cover;display:block}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+td input[type=number]{width:96px;padding:7px}.tag{background:var(--chip);border-radius:99px;padding:3px 9px;font-size:11px;font-weight:800;text-transform:uppercase}
+.msg{font-weight:700;font-size:13px;min-height:18px;margin:8px 0}.o{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}[hidden]{display:none!important}
+</style></head><body><div class="wrap">
+
+<div class="card" id="gate"><h1>Customer Portal — Shop Owner</h1>
+<p class="note" id="gateMsg">Checking your login…</p><a href="index.html" class="btn" style="display:inline-block;text-decoration:none">Open My Khata to login</a></div>
+
+<div id="panel" hidden>
+  <div class="card"><h1>Customer Portal</h1><div class="note" id="who"></div>
+    <div class="note" style="margin-top:6px">Customers see your shop, your published products and your distance from them. Customer location uses plain distance maths — no AI, no ads.</div></div>
+  <div class="tabs"><button class="btn" id="t1">🏪 Shop</button><button class="btn g" id="t2">📦 Products</button><button class="btn g" id="t3">🧾 Orders <span id="ob"></span></button></div>
+
+  <div id="v1" class="card">
+    <h2>Shop details</h2>
+    <div style="display:flex;gap:12px;align-items:center"><img id="logo" class="logo" alt="" hidden><div style="flex:1"><label style="margin-top:0">Shop logo / image</label><input id="logoF" type="file" accept="image/*"></div></div>
+    <label>Shop name</label><input id="sn" maxlength="80">
+    <div class="two"><div><label>Country</label><select id="sc"></select></div><div><label>City</label><input id="sy" maxlength="80"></div></div>
+    <label>Address</label><input id="sa" maxlength="200"><label>Shop phone</label><input id="sp" inputmode="tel" maxlength="20">
+    <div class="two"><div><label>Latitude</label><input id="la" inputmode="decimal" placeholder="24.8607"></div><div><label>Longitude</label><input id="lo" inputmode="decimal" placeholder="67.0011"></div></div>
+    <button class="btn g sm" id="gps" style="margin-top:8px">📍 Use my current location (stand inside your shop)</button>
+    <div class="note">Shops without coordinates are shown to customers in a separate “no map location” list, not in the nearest-first ranking.</div>
+    <div class="two"><div><label>Opens (optional)</label><input id="ot" type="time"></div><div><label>Closes (optional)</label><input id="ct" type="time"></div></div>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input id="ac" type="checkbox" style="width:auto" checked> Show my shop to customers</label>
+    <div class="msg" id="m1"></div><button class="btn" id="saveShop" style="width:100%">Save shop</button>
+  </div>
+
+  <div id="v2" class="card" hidden>
+    <h2>Publish products from your My Khata stock</h2>
+    <div class="note">Set the selling price and tick the items customers can buy. Stock shown to customers is your current quantity.</div>
+    <div id="pl" style="margin-top:8px"></div><div class="msg" id="m2"></div>
+    <button class="btn" id="syncP" style="width:100%">Publish / update products</button>
+  </div>
+
+  <div id="v3" hidden>
+    <div class="card"><select id="of"><option value="">All orders</option><option value="pending">Pending</option><option value="accepted">Accepted</option><option value="ready">Ready</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div>
+    <div id="ol"></div>
+  </div>
+  <div class="card"><button class="btn g sm" id="back">← Back to My Khata</button></div>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id), C=window.KHATA_CFG;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p=(new URLSearchParams(location.search).get('p')||'').replace(/[^a-zA-Z0-9]/g,'').slice(0,12), sfx=p?'-'+p:'';
+const sb=supabase.createClient(C.URL,C.KEY,{auth:{storageKey:'sb-khata'+sfx,persistSession:true,autoRefreshToken:true}});   // same login as My Khata
+const CODES='AF AL DZ AR AU AT AZ BD BE BR CA CN EG FR DE GH GR IN ID IR IQ IE IT JP JO KE KW MY MV NP NL NZ NG NO OM PK PH PL PT QA RU SA SG ZA KR ES LK SE CH TR AE GB US UZ HK'.split(' ');
+const rn=(()=>{try{const d=new Intl.DisplayNames(['en'],{type:'region'});return c=>d.of(c)||c}catch(e){return c=>c}})();
+$('sc').innerHTML='<option value="">Select country</option>'+CODES.map(c=>[c,rn(c)]).sort((a,b)=>a[1].localeCompare(b[1])).map(([c,n])=>`<option value="${c}">${esc(n)}</option>`).join('');
+let logo=null, items=[], uid=null, timer=null;
+$('back').onclick=()=>location.href='index.html'+(p?'?p='+p:'');
+
+function tab(n){[1,2,3].forEach(i=>{$('v'+i).hidden=i!==n;$('t'+i).className=i===n?'btn':'btn g';});if(n===3)loadOrders();if(n===2)drawProducts();}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);
+
+/* ---------- shop details ---------- */
+async function loadShop(){
+  const r=await sb.from('shops').select('*').eq('owner_id',uid).maybeSingle();
+  let s=r.data; if(!s){const d=localData();s={name:d&&d.shop&&d.shop.shopName||'',is_active:true};}
+  $('sn').value=s.name||'';$('sc').value=s.country_code||'';$('sy').value=s.city||'';$('sa').value=s.address||'';$('sp').value=s.phone||'';
+  $('la').value=s.latitude==null?'':s.latitude;$('lo').value=s.longitude==null?'':s.longitude;$('ot').value=s.open_time||'';$('ct').value=s.close_time||'';$('ac').checked=s.is_active!==false;
+  logo=s.logo_url||null;$('logo').hidden=!logo;if(logo)$('logo').src=logo;
+}
+$('logoF').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,160/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);logo=c.toDataURL('image/jpeg',.8);$('logo').src=logo;$('logo').hidden=false;};im.src=rd.result;};rd.readAsDataURL(f);};
+$('gps').onclick=()=>{if(!navigator.geolocation){$('m1').textContent='This browser cannot share location.';return;}$('m1').textContent='Waiting for permission…';
+  navigator.geolocation.getCurrentPosition(g=>{$('la').value=g.coords.latitude.toFixed(6);$('lo').value=g.coords.longitude.toFixed(6);$('m1').textContent='Location filled. Now press Save shop.';},()=>{$('m1').textContent='Permission denied. You can type latitude and longitude by hand.';},{enableHighAccuracy:true,timeout:15000});};
+const numOrNull=v=>{v=String(v).trim();if(!v)return null;const n=parseFloat(v);return Number.isFinite(n)?n:NaN;};
+$('saveShop').onclick=async()=>{
+  const la=numOrNull($('la').value),lo=numOrNull($('lo').value),m=$('m1');
+  if(Number.isNaN(la)||Number.isNaN(lo)){m.textContent='Latitude / longitude must be numbers.';return;}
+  if((la==null)!==(lo==null)){m.textContent='Fill both latitude and longitude, or leave both empty.';return;}
+  if(la!=null&&(la<-90||la>90||lo<-180||lo>180)){m.textContent='Coordinates are out of range.';return;}
+  const cc=$('sc').value;if(!cc){m.textContent='Please select the country.';return;}
+  $('saveShop').disabled=true;m.textContent='Saving…';
+  const r=await sb.rpc('owner_save_shop',{p_name:$('sn').value,p_logo:logo,p_country:rn(cc),p_country_code:cc,p_city:$('sy').value,p_address:$('sa').value,p_phone:$('sp').value,p_lat:la,p_lng:lo,p_open:$('ot').value,p_close:$('ct').value,p_utc_offset:-new Date().getTimezoneOffset(),p_active:$('ac').checked});
+  $('saveShop').disabled=false;m.textContent=r.error?r.error.message:'Saved ✔ Customers can see your shop now.';
+};
+
+/* ---------- products (read-only use of the existing My Khata data) ---------- */
+function localData(){try{return JSON.parse(localStorage.getItem('khata-data'+sfx));}catch(e){return null;}}
+async function loadInventory(){
+  let d=localData();
+  if(!d||!Array.isArray(d.inventory)){const r=await sb.from('khata_data').select('data').eq('user_id',uid).maybeSingle();d=r.data&&r.data.data;}
+  const prev=JSON.parse(localStorage.getItem('kp_owner_pub'+sfx)||'{}');
+  items=((d&&d.inventory)||[]).map(i=>({id:String(i.id),name:i.name,stock:Math.max(0,Math.floor(Number(i.qty)||0)),price:(prev[i.id]&&prev[i.id].price)||(Number(i.sellRate)>0?Number(i.sellRate):''),on:prev[i.id]?prev[i.id].on:Number(i.sellRate)>0}));
+}
+function drawProducts(){
+  $('pl').innerHTML=items.length?`<table><tr><th></th><th>Item</th><th>Stock</th><th>Price (Rs)</th></tr>${items.map((i,k)=>`<tr><td><input type="checkbox" data-k="${k}" ${i.on?'checked':''} style="width:auto"></td><td>${esc(i.name)}</td><td>${i.stock}</td><td><input type="number" min="0" step="any" data-p="${k}" value="${i.price}"></td></tr>`).join('')}</table>`:'<div class="note">No stock items found. Add items in My Khata > Inventory first.</div>';
+}
+$('pl').addEventListener('input',e=>{const t=e.target;if(t.dataset.k!=null)items[t.dataset.k].on=t.checked;if(t.dataset.p!=null)items[t.dataset.p].price=t.value;});
+$('syncP').onclick=async()=>{
+  const m=$('m2'),bad=items.filter(i=>i.on&&!(Number(i.price)>0));
+  if(bad.length){m.textContent='Enter a selling price for: '+bad.slice(0,3).map(i=>i.name).join(', ')+(bad.length>3?'…':'');return;}
+  const pub={};items.forEach(i=>pub[i.id]={price:i.price,on:i.on});localStorage.setItem('kp_owner_pub'+sfx,JSON.stringify(pub));
+  $('syncP').disabled=true;m.textContent='Publishing…';
+  const r=await sb.rpc('owner_sync_products',{p_items:items.map(i=>({source_id:i.id,name:i.name,price:Number(i.price)||0,stock:i.stock,active:!!i.on}))});
+  $('syncP').disabled=false;m.textContent=r.error?r.error.message:'Done ✔ '+r.data+' items updated.';
+};
+
+/* ---------- orders ---------- */
+const NEXT={pending:[['accepted','Accept'],['cancelled','Reject']],accepted:[['ready','Mark ready'],['cancelled','Cancel']],ready:[['completed','Completed'],['cancelled','Cancel']]};
+async function loadOrders(){
+  const r=await sb.rpc('owner_list_orders',{p_status:$('of').value||null});
+  if(r.error){$('ol').innerHTML='<div class="card">'+esc(r.error.message)+'</div>';return;}
+  const l=r.data||[];
+  $('ol').innerHTML=l.length?l.map(o=>{const ph=String(o.phone||'').replace(/\D/g,'');return `<div class="o card"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(o.order_no)}</b><span class="tag">${esc(o.status)}</span></div>
+    <div class="note">${esc(o.customer_name)} (${esc(o.customer_code)}) · 📞 ${esc(o.phone)} · ${new Date(o.created_at).toLocaleString()}</div>
+    ${o.address?'<div class="note">📍 '+esc(o.address)+'</div>':''}${o.note?'<div class="note">📝 '+esc(o.note)+'</div>':''}
+    <table>${o.items.map(i=>`<tr><td>${esc(i.name)}</td><td>× ${i.qty}</td><td style="text-align:right">Rs ${Number(i.line_total).toLocaleString()}</td></tr>`).join('')}</table>
+    <div style="text-align:right;font-weight:800;margin-top:6px">Total: Rs ${Number(o.total).toLocaleString()}</div>
+    <div class="acts">${(NEXT[o.status]||[]).map(([s,t])=>`<button class="btn sm ${s==='cancelled'?'g':''}" data-o="${o.id}" data-s="${s}">${t}</button>`).join('')}${ph?`<a class="btn g sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${ph}">WhatsApp</a>`:''}</div></div>`;}).join(''):'<div class="card note" style="text-align:center">No orders.</div>';
+  const pend=(await sb.rpc('owner_list_orders',{p_status:'pending'})).data||[];$('ob').textContent=pend.length?'('+pend.length+')':'';
+}
+$('of').onchange=loadOrders;
+$('ol').onclick=async e=>{const b=e.target.closest('button[data-o]');if(!b)return;if(b.dataset.s==='cancelled'&&!confirm('Cancel this order? The stock goes back.'))return;
+  const r=await sb.rpc('owner_set_order_status',{p_order:b.dataset.o,p_status:b.dataset.s});if(r.error)alert(r.error.message);loadOrders();};
+
+/* ---------- start ---------- */
+(async function(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){$('gateMsg').textContent='Please login to My Khata first (same account), then open this page again.';return;}
+  uid=session.user.id;$('who').textContent='Logged in as '+session.user.email;
+  $('gate').hidden=true;$('panel').hidden=false;
+  await Promise.all([loadShop(),loadInventory()]);
+  loadOrders();timer=setInterval(()=>{if(!document.hidden&&!$('v3').hidden)loadOrders();},30000);
+})();
+})();
+</script></body></html>
